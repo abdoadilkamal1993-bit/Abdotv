@@ -1,0 +1,6 @@
+{
+  "name": "Abdotv",
+  "description": "منصة فيديو عربية بتصميم ليلي حديث تضم قنوات المستخدمين، مؤقت مكافآت الإعلانات، ولوحة تحكم المسؤول بقاعدة بيانات Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

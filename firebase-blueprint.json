@@ -1,0 +1,178 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account stats and rewards wallet.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "Display name shown inside user profile." },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL." },
+        "points": { "type": "integer", "description": "Accumulated reward points." },
+        "earningsUsd": { "type": "number", "description": "Current withdrawable earnings in USD." },
+        "dailyAdsWatched": { "type": "integer", "description": "Count of rewarded ads completed." },
+        "videosWatchedRewarded": { "type": "integer", "description": "Optional count of rewarded videos completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp updated on mutation." }
+      },
+      "required": ["userId", "displayName", "points", "earningsUsd", "dailyAdsWatched", "createdAt", "updatedAt"]
+    },
+    "RewardClaim": {
+      "title": "RewardClaim",
+      "description": "Immutable record of a completed ad-watch, pre-roll, or video-watch reward.",
+      "type": "object",
+      "properties": {
+        "adSlotId": { "type": "string", "description": "ID of the watched ad slot or video." },
+        "adTitle": { "type": "string", "description": "Title snapshot of the rewarded item." },
+        "sourceType": { "type": "string", "enum": ["ad", "video", "preroll"], "description": "Optional source type." },
+        "pointsEarned": { "type": "integer", "description": "Points credited." },
+        "usdEarned": { "type": "number", "description": "USD earnings credited." },
+        "durationSeconds": { "type": "integer", "description": "Timer duration completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["adSlotId", "adTitle", "pointsEarned", "usdEarned", "durationSeconds", "createdAt"]
+    },
+    "WithdrawalRequest": {
+      "title": "WithdrawalRequest",
+      "description": "User payout request reviewed by Abdotv admins.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "UID of requesting user." },
+        "userName": { "type": "string", "description": "Display name snapshot." },
+        "amountUsd": { "type": "number", "description": "Requested payout amount in USD." },
+        "method": { "type": "string", "enum": ["paypal", "vodafone_cash", "instapay", "usdt", "bank"], "description": "Payout method." },
+        "destination": { "type": "string", "description": "Wallet/phone/email destination." },
+        "status": { "type": "string", "enum": ["pending", "approved", "paid", "rejected"], "description": "Review status." },
+        "adminNote": { "type": "string", "description": "Optional note from admin." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["ownerId", "userName", "amountUsd", "method", "destination", "status", "createdAt", "updatedAt"]
+    },
+    "MonetizationConfig": {
+      "title": "MonetizationConfig",
+      "description": "Admin-managed ad network codes and watch-to-earn reward rates.",
+      "type": "object",
+      "properties": {
+        "rewardPerVideoPoints": { "type": "integer", "description": "Points earned per full video watch." },
+        "rewardPerVideoUsd": { "type": "number", "description": "USD earned per full video watch." },
+        "rewardPerAdPoints": { "type": "integer", "description": "Points earned per ad view." },
+        "rewardPerAdUsd": { "type": "number", "description": "USD earned per ad view." },
+        "preRollDurationSeconds": { "type": "integer", "description": "Mandatory pre-roll countdown duration." },
+        "preRollMandatory": { "type": "boolean", "description": "Whether pre-roll ad runs before videos." },
+        "minWithdrawalUsd": { "type": "number", "description": "Minimum payout threshold in USD." },
+        "adsensePublisherId": { "type": "string", "description": "AdSense publisher ID." },
+        "adsenseBannerCode": { "type": "string", "description": "AdSense banner integration code." },
+        "adsterraBannerCode": { "type": "string", "description": "Adsterra banner integration code." },
+        "adsterraPrerollCode": { "type": "string", "description": "Adsterra pre-roll video integration code." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["rewardPerVideoPoints", "rewardPerVideoUsd", "rewardPerAdPoints", "rewardPerAdUsd", "preRollDurationSeconds", "preRollMandatory", "minWithdrawalUsd", "updatedAt"]
+    },
+    "LikedVideoRef": {
+      "title": "LikedVideoRef",
+      "description": "Marker document for a video liked by the user.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "createdAt"]
+    },
+    "SubscriptionRef": {
+      "title": "SubscriptionRef",
+      "description": "Marker document for a channel subscribed by the user.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "createdAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Creator channel hosting videos and subscribers.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "handle": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarKey": { "type": "string" },
+        "subscriberCount": { "type": "integer" },
+        "videoCount": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "handle", "subscriberCount", "videoCount", "verified", "visibility", "createdAt", "updatedAt"]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "Video item published on an Abdotv channel.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["cinema", "tech", "sports", "entertainment", "podcast", "education"] },
+        "videoUrl": { "type": "string" },
+        "thumbnailKey": { "type": "string" },
+        "durationLabel": { "type": "string" },
+        "viewsCount": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "featured": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "channelId", "channelName", "title", "category", "durationLabel", "viewsCount", "likesCount", "featured", "visibility", "createdAt", "updatedAt"]
+    },
+    "AdSlot": {
+      "title": "AdSlot",
+      "description": "Admin-managed ad slot rendered across Home, Player, Pre-roll, and Rewards timer.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "sponsor": { "type": "string" },
+        "ctaText": { "type": "string" },
+        "targetUrl": { "type": "string" },
+        "adNetwork": { "type": "string", "enum": ["direct", "adsense", "adsterra"] },
+        "adCode": { "type": "string" },
+        "placement": { "type": "string", "enum": ["home_banner", "video_inline", "preroll_video", "rewards_timer"] },
+        "durationSeconds": { "type": "integer" },
+        "rewardPoints": { "type": "integer" },
+        "rewardUsd": { "type": "number" },
+        "impressions": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "sponsor", "ctaText", "placement", "durationSeconds", "rewardPoints", "rewardUsd", "impressions", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative admin UID marker (read-only from client).",
+      "type": "object",
+      "properties": {
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private user rewards wallet and profile." },
+    "/users/{userId}/reward_claims/{claimId}": { "schema": { "$ref": "#/entities/RewardClaim" }, "description": "User completed ad/video reward history." },
+    "/users/{userId}/liked_videos/{videoId}": { "schema": { "$ref": "#/entities/LikedVideoRef" }, "description": "User liked video markers." },
+    "/users/{userId}/subscriptions/{channelId}": { "schema": { "$ref": "#/entities/SubscriptionRef" }, "description": "User channel subscription markers." },
+    "/withdrawal_requests/{requestId}": { "schema": { "$ref": "#/entities/WithdrawalRequest" }, "description": "User payout requests reviewed by admin." },
+    "/monetization_config/{configId}": { "schema": { "$ref": "#/entities/MonetizationConfig" }, "description": "Global ad network codes and reward rate settings." },
+    "/channels/{channelId}": { "schema": { "$ref": "#/entities/Channel" }, "description": "Creator channels directory." },
+    "/videos/{videoId}": { "schema": { "$ref": "#/entities/Video" }, "description": "Uploaded videos catalog." },
+    "/ad_slots/{slotId}": { "schema": { "$ref": "#/entities/AdSlot" }, "description": "Admin-managed ad slots." },
+    "/admins/{adminUid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Admin UID registry." }
+  }
+}
