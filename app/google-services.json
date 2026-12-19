@@ -1,47 +1,20 @@
-{
-  "project_info": {
-    "project_number": "327308702960",
-    "project_id": "abdotv-14ab9",
-    "storage_bucket": "abdotv-14ab9.firebasestorage.app"
-  },
-  "client": [
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:327308702960:android:2b6e27d74d61435e623e35",
-        "android_client_info": {
-          "package_name": "com.aistudio.abdotv.kxzmpq"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "327308702960-6vqdhbptkpqbenk2emv9s9povi3ppc0s.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.aistudio.abdotv.kxzmpq",
-            "certificate_hash": "142c185925a71d72d55b2d8d6a75fa553b32e922"
-          }
-        },
-        {
-          "client_id": "327308702960-ai5aqdjmgjr1qljrpig60tjvctqr8m73.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyBRaY62WcD6P5cg7JFLMjJs9FMoE8uVCxI"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "327308702960-ai5aqdjmgjr1qljrpig60tjvctqr8m73.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    }
-  ],
-  "configuration_version": "1"
-}
+
+workflows:
+  android-workflow:
+    name: Build Abdotv APK
+    max_build_duration: 30
+    scripts:
+      - name: Build Android APK
+        script: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -startdate "2025/01/01 00:00:00" -dname "CN=Android Debug,O=Android,C=US"
+          fi
+          mkdir -p ~/.android
+          cp -f debug.keystore ~/.android/debug.keystore
+          gradle wrapper --gradle-version 9.3.1
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          echo "=== FINAL APK SHA-1 ==="
+          keytool -printcert -jarfile app/build/outputs/apk/debug/app-debug.apk | grep -E "SHA1:|SHA256:"
+    artifacts:
+      - app/build/outputs/**/*.apk
