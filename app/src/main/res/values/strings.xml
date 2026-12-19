@@ -1,5 +1,7 @@
 <resources>
     <string name="app_name">Abdotv</string>
+        <string name="default_web_client_id" translatable="false">https://googleusercontent.com</string>
+
     <string name="nav_home">الرئيسية</string>
     <string name="nav_channels">القنوات</string>
     <string name="nav_rewards">المكافآت</string>
