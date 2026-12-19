@@ -10,10 +10,11 @@ workflows:
           fi
           echo "=== KEYSTORE SHA-1 ==="
           keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1:|SHA256:"
-          gradle wrapper --gradle-version 8.7
+          gradle wrapper --gradle-version 9.3.1
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleDebug --no-daemon
     artifacts:
       - app/build/outputs/**/*.apk
+
 
 
