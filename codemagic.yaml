@@ -1,9 +1,11 @@
+
 workflows:
   android-workflow:
     name: Build Abdotv APK
     scripts:
       - name: Build Android APK
         script: |
+          gradle wrapper
           chmod +x gradlew
           ./gradlew assembleDebug
     artifacts:
