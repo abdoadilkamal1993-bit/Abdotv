@@ -4,7 +4,7 @@
     "project_id": "abdotv-14ab9",
     "storage_bucket": "abdotv-14ab9.firebasestorage.app"
   },
-  "client": [
+  "العميل": [
     {
       "client_info": {
         "mobilesdk_app_id": "1:327308702960:android:2b6e27d74d61435e623e35",
@@ -31,7 +31,7 @@
           "current_key": "AIzaSyBRaY62WcD6P5cg7JFLMjJs9FMoE8uVCxI"
         }
       ],
-      "services": {
+      "الخدمات": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
@@ -45,3 +45,4 @@
   ],
   "configuration_version": "1"
 }
+
