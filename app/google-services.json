@@ -1,3 +1,4 @@
+
 {
   "project_info": {
     "project_number": "327308702960",
@@ -14,11 +15,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "327308702960-p03kb4rjs29tvl23iouarnp0qmv0431l.apps.googleusercontent.com",
+          "client_id": "327308702960-2jdmovbqihnni8aeg580t454m6v182ns.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.aistudio.abdotv.kxzmpq",
-            "certificate_hash": "cb41c987ec5aea0f8f4c3e8f434327f4e3d1453a"
+            "certificate_hash": "684d842f4480a93ebe5da56413e41bcd1d331763"
           }
         },
         {
@@ -45,4 +46,3 @@
   ],
   "configuration_version": "1"
 }
-
